@@ -5,13 +5,13 @@ import translateItem from "../utils/translateItem"
 function Table({title, stats=[], fieldKeys=[], tasks=[], buttonsData=[], noDataMessage, modalFunc}) {
     const {t} = useTranslation()
     return (
-        <div className="card bg-dark text-light shadow-sm mb-3">
+        <div className="card ut-card mb-4">
             <div className="card-header">
                 <h5>{title}</h5>
             </div>
             <div className="card-body">
                 <div className="table-responsive">
-                    <table className="table table-dark table-hover">
+                    <table className="table ut-table table-hover">
                         <thead>
                             <tr>
                                 {stats.map((title, index)=><th key={index}>{title}</th>)}
@@ -26,23 +26,24 @@ function Table({title, stats=[], fieldKeys=[], tasks=[], buttonsData=[], noDataM
                                     {task.displayedStats.map((taskStat, index)=>(
                                         <td key={index}>
                                             {fieldKeys[index]==='status'?
-                                            <span className={`badge ${taskStat === "Completed" ? "bg-success" : taskStat === "Pending" ? "bg-warning" : taskStat === "Canceled"? "bg-danger" : "bg-primary"}`}>
+                                            <span className={`ut-pill ut-pill--${taskStat === "Completed" ? "done" : taskStat === "Pending" ? "pending" : taskStat === "Canceled"? "cancel" : "progress"}`}>
                                                 {translateItem(taskStat, "status", t)}
                                             </span>: 
                                             fieldKeys[index] === 'priority'?
-                                            <span className={`badge ${taskStat === "High" ? "bg-danger" : taskStat === "Medium" ? "bg-warning":"bg-success"}`}>
+                                            <span className={`ut-pill ut-pill--${taskStat === "High" ? "high" : taskStat === "Medium" ? "medium":"low"}`}>
                                                 {translateItem(taskStat, "priority", t)}
                                             </span>:
                                             <div>{typeof taskStat === 'string' && taskStat.length > 25? (taskStat.substring(0, 23) + '...'): taskStat}</div>}
                                         </td>
                                     ))}
                                     <td>
-                                        <div className="btn-group btn-group-sm">
+                                        <div className="ut-actions">
                                             {buttonsData.map((btn, i)=>(
                                                 <button
                                                 key={i} 
                                                 type="button"
-                                                className={`btn btn-outline-${btn.type}`}
+                                                className={`btn ut-icon-btn${btn.type === "danger" ? " ut-icon-btn--danger" : ""}`}
+                                                aria-label={btn.modalTitle}
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#formModal"
                                                 onClick={(()=>modalFunc({task : task.allStats, title: btn.modalTitle, textMessage: btn.modalMessage}))}>

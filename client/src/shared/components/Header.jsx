@@ -19,7 +19,7 @@ function Header() {
         title = {<><i className = "bi bi-globe me-1"></i>{t('nav.language')}</>}
         id = "language-dropdown"
         className="nav-item"
-        menuVariant="dark">
+        >
             <NavDropdown.Item onClick = {() => changeLanguage('en')}>
                 English
             </NavDropdown.Item>
@@ -30,9 +30,9 @@ function Header() {
     )
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-            <div className="container-fluid">
-                <Link className="navbar-brand" to="/">Unitasker</Link>
+        <nav className="navbar navbar-expand-lg ut-nav">
+            <div className="container-fluid px-3 px-lg-4">
+                <Link className="navbar-brand" to="/"><span className="ut-mark" aria-hidden="true"><i className="bi bi-check-lg"></i></span>Unitasker</Link>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label={t('nav.toggleNavigation')}>
                     <span className="navbar-toggler-icon"></span>
                 </button>
@@ -63,7 +63,6 @@ function Header() {
                             }
                             id="user-dropdown"
                             className="nav-item"
-                            menuVariant="dark"
                         >
                             <NavDropdown.Item as={Link} to="/">
                                 <i className="bi bi-clipboard2-data me-1"></i>

@@ -70,6 +70,15 @@
       "title": "Sẵn sàng bắt đầu chưa?",
       "subtitle": "Tham gia Unitasker và bắt đầu đăng nhiệm vụ ngay hôm nay.",
       "signUpFree": "Đăng ký miễn phí"
+    },
+    "board": {
+      "note1": "Hoàn thành báo cáo sprint",
+      "note2": "Đi chợ cho cả tuần",
+      "note3": "Gia hạn sách thư viện",
+      "due1": "Thứ 6, 18:00",
+      "due2": "Ngày mai",
+      "done": "Xong",
+      "high": "Cao"
     }
   },
   "footer": {

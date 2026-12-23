@@ -67,8 +67,8 @@ function Login() {
     }
 
     return (
-        <div className="d-flex justify-content-center align-items-center p-4">
-            <div className="card border-0 shadow-lg" style={{ width: "100%", maxWidth: "400px" }}>
+        <div className="d-flex justify-content-center align-items-center px-3 py-5">
+            <div className="card ut-form-card" style={{ width: "100%", maxWidth: "440px" }}>
                 <FormBuilder
                     title="Log in"
                     inputs={loginInputs}
@@ -76,7 +76,7 @@ function Login() {
                     description={
                         <div>
                             {t('auth.login.notMember')}
-                            <Link to="/register" className="fw-semibold link-on-dark text-decoration-underline"> {t('auth.login.registerHere')}</Link>
+                            <Link to="/register" className="fw-semibold text-decoration-underline"> {t('auth.login.registerHere')}</Link>
                         </div>
                     }
                     apiFunction={login}

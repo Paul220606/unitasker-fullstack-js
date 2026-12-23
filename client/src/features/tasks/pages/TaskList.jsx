@@ -78,17 +78,17 @@ function TaskList() {
     </>
 
     return (
-        <div className="container-fluid p-4">
-            <div className="d-flex justify-content-between align-items-center mb-4">
+        <div className="ut-page">
+            <div className="ut-page-head">
                 <div>
-                    <h2 className="text-dark mb-1">{t('taskList.title')}</h2>
-                    <p className="text-secondary mb-0">{t('taskList.subtitle')}</p>
+                    <h1>{t('taskList.title')}</h1>
+                    <p>{t('taskList.subtitle')}</p>
                 </div>
                 <div className="d-flex gap-2">
-                    <Link to="/tasks/new" className="btn btn-dark btn-lg">
+                    <Link to="/tasks/new" className="btn ut-btn-note btn-lg">
                         <i className="bi bi-plus-circle me-2"></i>{t('taskList.newTask')}
                     </Link>
-                    <Link to="/tasks/bin" className="btn btn-dark btn-lg">
+                    <Link to="/tasks/bin" className="btn ut-btn-ghost btn-lg">
                         <i className="bi bi-trash me-2"></i>{t('taskList.myBin')}
                     </Link>
                 </div>

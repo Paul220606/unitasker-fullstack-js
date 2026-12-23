@@ -45,7 +45,7 @@ export default function CompactBanner ({tasks}) {
     if (!task || !task.dueDate || task.dueDate==='None') return
 
     return ( isVisible?
-    <div className={`position-fixed top-0 end-0 mt-5 me-3 bg-dark bg-opacity-75 text-light rounded-3 p-3 border border-${type} border-2`}
+    <div className={`position-fixed bottom-0 start-0 m-3 ut-deadline rounded-3 p-3 border border-${type} border-2`}
     style={{
         zIndex: 999, 
         width: 'min(320px, calc(100vw - 2rem))',
