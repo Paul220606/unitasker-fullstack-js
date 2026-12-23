@@ -70,6 +70,15 @@
       "title": "Ready to get started?",
       "subtitle": "Join Unitasker and start posting tasks today.",
       "signUpFree": "Sign Up for Free"
+    },
+    "board": {
+      "note1": "Finish the sprint report",
+      "note2": "Groceries for the week",
+      "note3": "Renew library books",
+      "due1": "Fri, 18:00",
+      "due2": "Tomorrow",
+      "done": "Done",
+      "high": "High"
     }
   },
   "footer": {

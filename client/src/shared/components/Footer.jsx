@@ -9,7 +9,7 @@ function Footer() {
     const {t} = useTranslation()
 
     return (
-        <footer className="bg-dark text-light pt-5 pb-3 mt-auto">
+        <footer className="ut-footer pt-5 pb-3 mt-auto">
             <div className="container">
                 <div className="row">
 

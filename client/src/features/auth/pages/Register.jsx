@@ -75,8 +75,8 @@ function Register() {
 
 
     return (
-        <div className="d-flex justify-content-center align-items-center p-4">
-            <div className="card border-0 shadow-lg" style={{ width: "100%", maxWidth: "400px" }}>
+        <div className="d-flex justify-content-center align-items-center px-3 py-5">
+            <div className="card ut-form-card" style={{ width: "100%", maxWidth: "440px" }}>
                 <FormBuilder 
                 title="Register" 
                 inputs={registerInputs} 

@@ -6,15 +6,13 @@ function StatsDisplay({stats}) {
     return (
     <div className="row g-3 mb-4">
         {stats.map((stat, index) => (
-            <div className="col-md-3" key={index}>
-                <div className="card bg-dark text-light shadow-sm p-3">
-                    <div className="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 className="text-light mb-1">{translateItem(stat.title, "title", t)}</h6>
-                            <h3 className="fw-bold mb-0">{stat.value}</h3>
-                        </div>
-                        <i className={`bi ${stat.icon} fs-1 opacity-50`}></i>
+            <div className="col-6 col-md-3" key={index}>
+                <div className={`ut-stat ut-stat--${index % 4}`}>
+                    <div>
+                        <p className="ut-stat-label">{translateItem(stat.title, "title", t)}</p>
+                        <p className="ut-stat-value">{stat.value}</p>
                     </div>
+                    <span className="ut-stat-icon" aria-hidden="true"><i className={`bi ${stat.icon}`}></i></span>
                 </div>
             </div>
         ))}

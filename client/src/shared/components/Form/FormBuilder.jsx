@@ -81,9 +81,9 @@ function FormBuilder({ title, description, inputs, submitText, apiFunction, exte
 
     return (
         <form onSubmit={handleSubmit} className="auth-form fade-in-up">
-            <div className="bg-dark text-white text-center py-3 rounded-top">
-              <h1 className="m-0 fw-bold">{translateItem(title, 'title', t)}</h1>
-              <small className="text-muted-on-dark">
+            <div className="ut-form-head">
+              <h1>{translateItem(title, 'title', t)}</h1>
+              <small>
                 {description}
               </small>
             </div>
