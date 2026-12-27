@@ -64,6 +64,7 @@ function NewTask() {
     purpose: 'status',
     textMessage: t('task.startNow'),
     type: 'checkbox',
+    initial: true, // new tasks start "In Progress"; untick to post it as "Pending"
     required: false,
     col: 6
   }

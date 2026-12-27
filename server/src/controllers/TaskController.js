@@ -4,21 +4,26 @@ import Task from '../models/Task.js'
 import Counter from '../models/Counter.js'
 import { checkDataNull } from "../helpers/checkNull.js"
 
+// A new task starts "In Progress" unless the user unticks "Start now?" (false) or asks for "Pending".
+// Finished states (Completed, Canceled) can't be set at creation: they come from editing the task.
+const startingStatus = (status) =>
+    (status === false || status === 'false' || status === 'Pending') ? 'Pending' : 'In Progress'
+
 class TaskController {
     async create(req, res) {
         let {status, ...data} = checkDataNull({...req.body})
+        status = startingStatus(status)
         const userId = req.user.id
         try {
             const counter = await Counter.findOneAndUpdate(
                 {userId},
-                {$inc: {allTasks: 1, tasks: 1, pendingTasks: status?0:1}},
+                {$inc: {allTasks: 1, tasks: 1, pendingTasks: status === 'Pending' ? 1 : 0}},
                 {
                     new: true,
                     upsert: true,
                     runValidators: true
                 }
             )
-            status = status? 'In Progress' : 'Pending'
             data =  {...data, userId, taskNumber: counter?.allTasks||0, status}
             const task = new Task(data)
             await task.save()
