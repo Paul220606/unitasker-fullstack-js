@@ -28,13 +28,16 @@ class SiteController {
                 dueDate: task.dueDate? task.dueDate.toLocaleString('en-GB'): 'None'
             }})
             const counter = await Counter.findOne({userId})
+            // Earning = the budgets of finished tasks. Soft-deleted tasks are left out (mongoose-delete hides them).
+            const completed = await Task.find({userId, status: 'Completed'}).select('budget')
+            const earning = completed.reduce((sum, task) => sum + (task.budget || 0), 0)
             let stats
             if (counter){
                 stats = [
                 {title: 'All Tasks', value: counter.allTasks, icon: 'bi bi-list-task'},
                 {title: 'In Progress Tasks', value: (counter.tasks - counter.pendingTasks - counter.completedTasks- counter.canceledTasks), icon: 'bi-hourglass-split'},
-                {title: 'Deleted Tasks', value: counter.deletedTasks, icon: 'bi-check-circle'},
-                {title: 'Earning', value: 0, icon: 'bi bi-coin'}
+                {title: 'Deleted Tasks', value: counter.deletedTasks, icon: 'bi bi-trash'},
+                {title: 'Earning', value: earning, icon: 'bi bi-coin'}
                 ] 
             } else {
                 stats = [

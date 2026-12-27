@@ -15,7 +15,11 @@ import { createInputObject, createNullInputObject } from "../../utils/createInit
 
 function FormBuilder({ title, description, inputs, submitText, apiFunction, externalFunction, externalData}) {
     const {setUser, setCategoriesList} = useContext(AppContext)
-    const [data, setData] = useState(()=> (createNullInputObject(inputs)))
+    // An input can set `initial` to start with a value other than empty (e.g. a checkbox ticked by default)
+    const [data, setData] = useState(()=> ({
+        ...createNullInputObject(inputs),
+        ...Object.fromEntries(inputs.filter((input) => input.initial !== undefined).map((input) => [input.purpose, input.initial]))
+    }))
     const [errors, setErrors] = useState(()=> (createNullInputObject(inputs)))
     const navigate = useNavigate()
     const previousPathRef  = usePreviousPath()
