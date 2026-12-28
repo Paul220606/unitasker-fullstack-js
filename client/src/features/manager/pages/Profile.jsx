@@ -11,9 +11,12 @@ import FormModal from '../../../shared/components/Form/FormModal'
 import downloadFile from '../../../shared/utils/downloadFile'
 import { requestData } from '../../../shared/utils/requestData'
 import { showToast } from '../../../shared/utils/toast'
+import { isDemoUsername } from '../../../shared/utils/demoAccount'
 
 export default function Profile() {
     const {user, setLoading, avaUrl, setAvaUrl, setCategoriesList} = useContext(AppContext)
+    // The shared demo account is read-only (the server refuses edits too)
+    const isDemo = isDemoUsername(user)
     const {t} = useTranslation()
     const [isEditingProfile, setIsEditingProfile] = useState(false)
     const [isEditingCategories, setIsEditingCategories] = useState(false)
@@ -299,9 +302,11 @@ export default function Profile() {
                                 style={{ display: 'none' }}
                                 id="avatar-input"
                                 />
+                                {!isDemo && (
                                 <button className="btn btn-light btn-sm rounded-circle position-absolute bottom-0 end-0" onClick={() => document.getElementById('avatar-input').click()}>
                                     <i className="bi bi-camera"></i>
                                 </button>
+                                )}
                             </div>
 
 
@@ -330,6 +335,7 @@ export default function Profile() {
                             <div className="d-grid gap-2">
                                 <button 
                                     className="btn btn-outline-light btn-sm text-start"
+                                    disabled={isDemo}
                                     data-bs-toggle="modal"
                                     data-bs-target="#formModal">
                                     <i className="bi bi-key me-2"></i>{t('profile.changePassword')}
@@ -337,7 +343,7 @@ export default function Profile() {
                                 <button className="btn btn-outline-light btn-sm text-start" onClick={handleExportData}>
                                     <i className="bi bi-download me-2"></i>{t('profile.exportData')}
                                 </button>
-                                <button className="btn btn-outline-danger btn-sm text-start">
+                                <button className="btn btn-outline-danger btn-sm text-start" disabled={isDemo}>
                                     <i className="bi bi-trash me-2"></i>{t('profile.deleteAccount')}
                                 </button>
                             </div>
@@ -352,6 +358,7 @@ export default function Profile() {
                                 <h5 className="fw-bold mb-0">{t('profile.personalInformation')}</h5>
                                 <button 
                                     className="btn btn-light btn-sm"
+                                    disabled={isDemo}
                                     onClick={() => {
                                         if (isEditingCategories) setIsEditingCategories(!isEditingCategories)
                                         setIsEditingProfile(!isEditingProfile)
@@ -360,6 +367,11 @@ export default function Profile() {
                                     {isEditingProfile ? t('profile.cancel') : t('profile.edit')}
                                 </button>
                             </div>
+                            {isDemo && (
+                                <div className="alert alert-secondary py-2 small mb-3">
+                                    <i className="bi bi-lock me-2"></i>{t('profile.demoReadOnly')}
+                                </div>
+                            )}
 
                             {isEditingProfile ? (
                                 <form onSubmit={handleEditSubmit}>
@@ -422,6 +434,7 @@ export default function Profile() {
                                     </div>
                                     <div className="col-md-6 d-flex flex-column justify-content-center gap-2">
                                         <button className="btn btn-outline-light btn-sm w-100" 
+                                        disabled={isDemo}
                                         onClick={() => {
                                             if (isEditingProfile) setIsEditingProfile(!isEditingProfile)
                                             setIsEditingCategories(!isEditingCategories)
@@ -429,7 +442,7 @@ export default function Profile() {
                                             <i className={`bi bi-pencil me-2`}></i>
                                             {t('profile.editCategories')}
                                         </button>
-                                        <button className="btn btn-outline-light btn-sm w-100" onClick={()=>fileInputRef.current.click()}>
+                                        <button className="btn btn-outline-light btn-sm w-100" disabled={isDemo} onClick={()=>fileInputRef.current.click()}>
                                             <i className="bi bi-download me-2"></i>{t('profile.importCategories')}
                                         </button>
                                         <button className="btn btn-outline-light btn-sm w-100" onClick={handleExportCategories}>
@@ -488,7 +501,7 @@ export default function Profile() {
                             </div>
 
                             <div className="form-check form-switch">
-                                <input className="form-check-input" type="checkbox" id="twoFactor" checked={!!profileData.twoFactorEnabled} onChange={handleToggleTwoFactor}/>
+                                <input className="form-check-input" type="checkbox" id="twoFactor" checked={!!profileData.twoFactorEnabled} disabled={isDemo} onChange={handleToggleTwoFactor}/>
                                 <label className="form-check-label" htmlFor="twoFactor">
                                     <div className="fw-semibold">{t('profile.privacy.twoFactorTitle')}</div>
                                     <small className="text-light opacity-75">{t('profile.privacy.twoFactorDesc')}</small>

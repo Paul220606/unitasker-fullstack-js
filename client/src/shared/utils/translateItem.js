@@ -38,6 +38,7 @@ const titleKeyMap = {
 
 const messageKeyMap = {
     'Demo account not found': 'server.message.guestLoginUnavailable',
+    'The demo account is read-only.': 'server.message.demoReadOnly',
     'OTP has been sent': 'server.state.otpSent',
     'Send pin failed': 'server.state.sendPinFailed',
     'Check pin success': 'server.state.checkPinSuccess',

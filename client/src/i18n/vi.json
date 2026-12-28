@@ -236,6 +236,7 @@
     "quickActions": "Thao tác nhanh",
     "changePassword": "Đổi mật khẩu",
     "exportData": "Xuất dữ liệu của tôi",
+    "demoReadOnly": "Bạn đang dùng tài khoản demo dùng chung nên không thể đổi hồ sơ, mật khẩu hay danh mục. Hãy tạo tài khoản riêng để chỉnh sửa.",
     "deleteAccount": "Xóa tài khoản",
     "personalInformation": "Thông tin cá nhân",
     "cancel": "Hủy",
@@ -363,7 +364,8 @@
       "noToken": "Không có token",
       "invalidToken": "Token không hợp lệ",
       "alreadyRegistered": "{{field}} này đã được đăng ký",
-      "guestLoginUnavailable": "Đăng nhập thử tạm thời không khả dụng. Vui lòng thử lại sau."
+      "guestLoginUnavailable": "Đăng nhập thử tạm thời không khả dụng. Vui lòng thử lại sau.",
+      "demoReadOnly": "Tài khoản demo chỉ được xem."
     }
   }
 }

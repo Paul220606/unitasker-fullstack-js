@@ -7,6 +7,7 @@ import { validateUniqueness } from "../helpers/validateUniqueness.js"
 import { createOTP } from "../helpers/createOTP.js"
 import { transporter } from "../configs/mail.js"
 import { createAuthJWT } from "../helpers/createJWT.js"
+import { DEMO_USERNAME, isDemoUser } from "../helpers/demoAccount.js"
 
 class AuthController {
     async generateAndSendOTP(user) {
@@ -198,7 +199,7 @@ class AuthController {
 
     async guestLogin(req, res) {
         try {
-            const guest = await User.findOne({username: 'demo'})
+            const guest = await User.findOne({username: DEMO_USERNAME})
             if (!guest) {
                 return res.status(404).json({success: false, state: 'Login failed', message: 'Demo account not found'})
             }
@@ -222,6 +223,13 @@ class AuthController {
         const _id = req.user.id
         try {
             const user = await User.findOne({_id})
+            if (isDemoUser(user)){
+                return res.status(403).json({
+                    success: false,
+                    state: 'Profile can not be edited',
+                    message: 'The demo account is read-only.'
+                })
+            }
             if (data.oldPassword && !await user.comparePassword(data.oldPassword)){
                 return res.status(202).json({
                     success:false,
