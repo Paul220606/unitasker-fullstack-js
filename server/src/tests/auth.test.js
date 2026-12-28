@@ -117,3 +117,65 @@ describe('POST /api/auth/guest', () => {
         expect(res.body.success).toBe(false)
     })
 })
+
+describe('POST /api/auth/edit (demo account)', () => {
+    const demo = {
+        fullName: 'Demo User',
+        username: 'demo',
+        email: 'demo@unitasker.com',
+        password: 'Demo123!',
+        categories: 'Housework, Schoolwork, Job, Other'
+    }
+
+    const guestToken = async () => {
+        await User.create(demo)
+        const res = await request(app).post('/api/auth/guest')
+        return res.body.token
+    }
+
+    it('should refuse to rename the demo account', async () => {
+        const token = await guestToken()
+        const res = await request(app)
+            .post('/api/auth/edit')
+            .set('Authorization', `Bearer ${token}`)
+            .send({username: 'hacked', fullName: 'Hacked'})
+        expect(res.status).toBe(403)
+        expect(res.body.success).toBe(false)
+        const stillThere = await User.findOne({username: 'demo'})
+        expect(stillThere.fullName).toBe('Demo User')
+    })
+
+    it('should refuse to change the demo password', async () => {
+        const token = await guestToken()
+        const res = await request(app)
+            .post('/api/auth/edit')
+            .set('Authorization', `Bearer ${token}`)
+            .send({oldPassword: demo.password, password: 'NewPass1!'})
+        expect(res.status).toBe(403)
+        const user = await User.findOne({username: 'demo'})
+        expect(await user.comparePassword(demo.password)).toBe(true)
+    })
+
+    it('should keep guest login working after an edit attempt', async () => {
+        const token = await guestToken()
+        await request(app)
+            .post('/api/auth/edit')
+            .set('Authorization', `Bearer ${token}`)
+            .send({username: 'someone-else'})
+        const res = await request(app).post('/api/auth/guest')
+        expect(res.body.success).toBe(true)
+    })
+
+    it('should still let a normal user edit their profile', async () => {
+        await request(app).post('/api/auth/register').send(validUser)
+        const login = await request(app).post('/api/auth/login')
+            .send({emailOrUsername: validUser.username, password: validUser.password})
+        const res = await request(app)
+            .post('/api/auth/edit')
+            .set('Authorization', `Bearer ${login.body.token}`)
+            .send({fullName: 'Renamed User'})
+        expect(res.body.success).toBe(true)
+        const user = await User.findOne({username: validUser.username})
+        expect(user.fullName).toBe('Renamed User')
+    })
+})

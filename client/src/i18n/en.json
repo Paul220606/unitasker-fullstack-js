@@ -236,6 +236,7 @@
     "quickActions": "Quick Actions",
     "changePassword": "Change Password",
     "exportData": "Export My Data",
+    "demoReadOnly": "You are browsing the shared demo account, so profile, password and categories can't be changed. Create your own account to edit them.",
     "deleteAccount": "Delete Account",
     "personalInformation": "Personal Information",
     "cancel": "Cancel",
@@ -363,7 +364,8 @@
       "noToken": "No token",
       "invalidToken": "Invalid token",
       "alreadyRegistered": "This {{field}} has already registered",
-      "guestLoginUnavailable": "Guest login is currently unavailable. Please try again later."
+      "guestLoginUnavailable": "Guest login is currently unavailable. Please try again later.",
+      "demoReadOnly": "The demo account is read-only."
     }
   }
 }
